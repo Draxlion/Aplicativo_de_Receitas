@@ -1,0 +1,562 @@
+* {
+    font-family: sans-serif;
+}
+
+header {
+    background-color: white;
+    border-bottom: #d4d4d4 1px solid;
+    padding: 10px;
+    width: 100%;
+}
+
+.simboloIA {
+  width: 30px;
+  height: 30px;
+  border-radius: 10%;
+  position: absolute;
+  top: 35px;
+  right: 5px;
+}
+
+body {
+    background-color: #f9fafb;
+    max-height: 100vh;
+    overflow-y: auto;
+    margin: 0;
+}
+
+input {
+    background-color: #f3f3f5;
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+
+.conteudo {
+    padding-bottom: 55px;
+}
+
+.imagemTexto {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.imagemTexto img {
+    width: 4%;
+}
+
+.textGroup h1 {
+    margin-left: 5px;
+    font-size: 20px;
+}
+
+.textGroup p {
+    margin-top: -5px;
+    margin-left: 5px;
+
+    font-size: 14px;
+    color: #606060;
+}
+
+.respostasRapidas {
+    left: 0;
+    bottom: 60px;
+    width: 100%;
+    background: #fff;
+    padding: 16px 0 8px 0;
+    box-sizing: border-box;
+    border-top: 1px solid #ececec;
+    border-bottom: 1px solid #ececec;
+    border-top: #d3d3d3 0.5px solid;
+    z-index: 2;
+    text-align: center;
+}
+
+.respostasRapidas p {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: #ff6900;
+    font-weight: 500;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.botoesRapidos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    gap: 8px;
+     padding-left: 20px;
+}
+
+.botoesRapidos button {
+    background-color: #fff7ed;
+    color: #606060;
+    border: 1px solid #ff6900;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.botoesRapidos button:hover {
+    background: linear-gradient(to left, #dd0202c9, #fb5700);
+    color: #fff;
+}
+
+.inputChef{
+    border: 1px solid #d9d9d9;
+    height: 30px;
+    z-index: 3;
+}
+
+.pergunteAoChef {
+    background-color: white;
+    left: 0;
+    bottom: 140px;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    border-top: 1px solid #ececec;
+    z-index: 10;
+}
+
+.send {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.send img {
+    width: 35px;
+    height: 35px;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  z-index: 999;
+  box-shadow: 0 -1px 5px rgba(0,0,0,0.05);
+}
+
+.footer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #777;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  padding: 5px 8px;
+}
+
+.footer-btn i {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.footer-btn:hover {
+  color: #ff6d00;
+  background-color: rgba(255, 109, 0, 0.1);
+}
+
+.chat-container {
+  background-color: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 90%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icon img{
+  height: 34px;
+  width: 34px;
+  margin-top: 4px;
+}
+
+.content p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.sugestoes {
+  margin-top: 15px;
+}
+
+.sugestoes span {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.botoes button {
+  background-color: #fff4cc;
+  color: #8a5200;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botoes button:hover {
+  background-color: #ffedaa;
+}
+
+.resposta-container {
+  position: relative;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.resposta {
+  background-color: #ff6600;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  max-width: 250px;
+  word-wrap: break-word;
+  position: relative; 
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  padding: 16px;
+  width: 480px;
+  margin-left: 4%;
+}
+
+.recipe {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.recipe img {
+  width: 85px;
+  height: 85px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.recipe-content {
+  flex: 1;
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recipe-header h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #222;
+  font-weight: bold;
+}
+
+.rating {
+  color: #f97316;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.recipe-content p {
+  margin: 3px 0 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+.details {
+  display: flex;
+  gap: 14px;
+  margin: 6px 0;
+  font-size: 13px;
+  color: #666;
+  align-items: center;
+}
+
+.badge {
+  background: #f3f4f6;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn {
+  display: block;
+  margin-top: 10px;
+  background: linear-gradient(to left, #dd0202c9, #fb5700);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #f84c04;
+}
+
+.cardReceita {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  padding: 16px;
+  width: 480px;
+  margin-left: 4%;
+}
+
+.descReceita {
+  background-color: #f9fafb;
+  border: 1px solid #e0e1e1;
+  border-radius: 12px;
+  width: 400px;
+  margin: 15px 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.info {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.info i {
+  margin-right: 6px;
+  color: #666;
+}
+
+.nivel {
+  background: #f9fafb;
+  border: 1px solid #e0e1e1;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: black;
+}
+
+.descReceita ul,
+.descReceita ol {
+  margin: 0 0 12px 0;
+  padding-left: 18px;
+}
+
+.descReceita h3 {
+  margin: 12px 0 6px 0;
+  font-size: 16px;
+}
+
+/* ===================== ESTILOS PARA IA ===================== */
+
+.chat-container {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.message {
+  margin-bottom: 15px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.typing-indicator {
+  opacity: 0.7;
+}
+
+.typing-indicator .dots {
+  animation: typing 1.5s infinite;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0; }
+  30% { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resposta-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.resposta {
+  background-color: #ff6600;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  max-width: 70%;
+  word-wrap: break-word;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+.hora {
+  font-size: 11px;
+  color: #999;
+  margin-top: 5px;
+  text-align: right;
+}
+
+.message .hora {
+  text-align: left;
+  margin-left: 50px;
+}
+
+/* Melhorias para botões de sugestão */
+.botoesRapidos button, .botoes button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.botoesRapidos button:hover, .botoes button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Estilo para input de chat */
+.inputChef {
+  transition: all 0.2s ease;
+}
+
+.inputChef:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #ff6600;
+  border-color: #ff6600;
+}
+
+/* Botão de envio melhorado */
+.send {
+  transition: all 0.2s ease;
+}
+
+.send:hover {
+  transform: scale(1.1);
+}
+
+.send:active {
+  transform: scale(0.95);
+}
+
+/* Scrollbar personalizada para chat */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: #ff6600;
+  border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: #e55a00;
+}
+
+/* ===================== FORMATAÇÃO DE TEXTO ===================== */
+
+.message .content strong {
+  font-weight: bold;
+  color: #333;
+}
+
+.message .content em {
+  font-style: italic;
+  color: #666;
+}
+
+.message .content p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.message .content ul, .message .content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.message .content li {
+  margin: 4px 0;
+}
+
+/* Estilo para receitas */
+.message .content strong:first-child {
+  font-size: 1.1em;
+  color: #ff6600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Melhora a legibilidade */
+.message .content {
+  line-height: 1.6;
+  font-size: 14px;
+}

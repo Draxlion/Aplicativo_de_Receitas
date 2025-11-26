@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seu Perfil</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria CSS dinamicamente com caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.href = isLiveServer ? '../public/css/perfil.css' : '/css/perfil.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        function ajustar(caminho) {
+          if (!caminho || caminho.startsWith('http')) return caminho;
+          if (caminho.startsWith('/css/')) return caminho.replace('/css/', '../public/css/');
+          if (caminho.startsWith('/js/')) return caminho.replace('/js/', '../public/js/');
+          if (caminho.startsWith('/imagens/')) return caminho.replace('/imagens/', '../public/imagens/');
+          if (caminho.startsWith('/config/')) return caminho.replace('/config/', '../config/');
+          if (caminho.startsWith('/services/')) return caminho.replace('/services/', '../services/');
+          return caminho;
+        }
+        const ajustarCaminhos = () => {
+          document.querySelectorAll('link[href^="/"], script[src^="/"], img[src^="/"]').forEach(el => {
+            const attr = el.hasAttribute('href') ? 'href' : 'src';
+            const novo = ajustar(el.getAttribute(attr));
+            if (novo !== el.getAttribute(attr)) el.setAttribute(attr, novo);
+          });
+        };
+        if (document.readyState !== 'loading') ajustarCaminhos();
+        else document.addEventListener('DOMContentLoaded', ajustarCaminhos);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="conteudo">
+    <header>
+      <div class="imagemTexto">
+        <img src="/imagens/fotoPerfil.png" alt="Foto de perfil" />
+        <div class="textGroup">
+          <h1>João Silva</h1>
+          <p style="color: #ffd7d4;">joao.silva@gmail.com</p>
+          <p style="color: #ffd7d4;">Apaixonado por culinária e sempre em busca de novas receitas!</p>
+        </div>
+      </div>
+
+      <button type="button" class="edita">✎</button>
+
+      <div class="stats-container">
+        <div class="stat">
+          <i class="bi bi-book"></i>
+          <p class="numero">24</p>
+          <p class="desc">Receitas Salvas</p>
+        </div>
+        <div class="stat">
+          <i class="bi bi-star"></i>
+          <p class="numero">18</p>
+          <p class="desc">Avaliações</p>
+        </div>
+        <div class="stat">
+          <i class="bi bi-trophy"></i>
+          <p class="numero">5</p>
+          <p class="desc">Conquistas</p>
+        </div>
+        <div class="stat">
+          <i class="bi bi-clock-history"></i>
+          <p class="numero">32h</p>
+          <p class="desc">Tempo Cozinhando</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="imagemTexto">
+        <img src="/imagens/coracao.png" style="width: 15px;" alt="Coração" />
+        <div class="textGroup">
+          <p><b>Limitações Alimentícias</b></p>
+          <p class="txtCinza" style="font-size: small;">
+            Configure suas restrições para receber recomendações personalizadas
+          </p>
+        </div>
+      </div>
+
+      <div class="configure">
+        <p>
+          <img src="/imagens/aviso.png" alt="Aviso" />
+          Configure suas limitações para receber recomendações mais seguras e adequadas.
+        </p>
+      </div>
+      <button class="btnConfig">Configurar Limitações</button>
+
+      <!-- Área para exibir limitações selecionadas -->
+      <div id="limitacoesSelecionadas" class="limitacoes-selecionadas" style="display: none; margin-top: 20px;">
+        <p style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-shield-alt" style="color: #ff6b35; font-size: 18px;"></i>
+          <b>Limitações Ativas:</b>
+        </p>
+        <div id="listaLimitacoes" class="lista-limitacoes" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <!-- As limitações serão inseridas aqui via JavaScript -->
+        </div>
+      </div>
+
+      <div class="configLimitacoes">
+        <p><b>Você possui alguma dessas condições de saúde?</b></p>
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkDiabetes" />
+          <i data-lucide="heart" class="icon"></i>
+          <div class="descRestAli">
+            <p>Diabetes</p>
+            <p class="txtCinza">Controle de açúcar e carboidratos</p>
+          </div>
+        </div>
+        <br />
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkLactose" />
+          <i data-lucide="beaker" class="icon"></i>
+          <div class="descRestAli">
+            <p>Intolerância à Lactose</p>
+            <p class="txtCinza">Evitar produtos lácteos</p>
+          </div>
+        </div>
+        <br />
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkCeliaca" />
+          <i data-lucide="wheat" class="icon"></i>
+          <div class="descRestAli">
+            <p>Doença Celíaca</p>
+            <p class="txtCinza">Dieta livre de glúten</p>
+          </div>
+        </div>
+        <br />
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkHipertensao" />
+          <i data-lucide="heart" class="icon"></i>
+          <div class="descRestAli">
+            <p>Hipertensão</p>
+            <p class="txtCinza">Controle de sódio</p>
+          </div>
+        </div>
+        <br />
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkProbRenal" />
+          <i data-lucide="pill" class="icon"></i>
+          <div class="descRestAli">
+            <p>Problemas Renais</p>
+            <p class="txtCinza">Controle de proteína e potássio</p>
+          </div>
+        </div>
+        <br />
+
+        <div class="selecRestAliment">
+          <input type="checkbox" id="checkAlergias" />
+          <i data-lucide="alert-triangle" class="icon"></i>
+          <div class="descRestAli">
+            <p>Alergias Alimentares</p>
+            <p class="txtCinza">Evitar alérgenos específicos</p>
+          </div>
+        </div>
+
+        <br />
+        <p><b>Você possui alguma alergia alimentar?</b></p>
+
+        <div class="alergias-container">
+          <div class="selecAlerg">
+            <input type="checkbox" id="checkNozes" />
+            <i data-lucide="nut" class="icon"></i>
+            <div class="descAlerg"><p>Nozes e Castanhas</p></div>
+          </div>
+
+          <div class="selecAlerg">
+            <input type="checkbox" id="checkPeixes" />
+            <i data-lucide="fish" class="icon"></i>
+            <div class="descAlerg"><p>Peixes e Frutos do Mar</p></div>
+          </div>
+
+          <div class="selecAlerg">
+            <input type="checkbox" id="checkCarnes" />
+            <i data-lucide="beef" class="icon"></i>
+            <div class="descAlerg"><p>Carnes Vermelhas</p></div>
+          </div>
+
+          <div class="selecAlerg">
+            <input type="checkbox" id="checkOvos" />
+            <i data-lucide="egg" class="icon"></i>
+            <div class="descAlerg"><p>Ovos</p></div>
+          </div>
+
+          <div class="selecAlerg">
+            <input type="checkbox" id="checkSoja" />
+            <i data-lucide="apple" class="icon"></i>
+            <div class="descAlerg"><p>Soja</p></div>
+          </div>
+        </div>
+
+        <hr />
+        <div class="btn-container">
+          <button class="btnLaranja">Salvar Configurações</button>
+          <button class="btnBranco">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="imgDoLado">
+        <img src="/imagens/coracao.png" alt="Coração" /> Preferências Culinárias
+      </p>
+      <p><b>Tipos de culinária favoritos:</b></p>
+      <div class="classComida"><p>Italiana</p></div>
+      <p><b>Restrições alimentares:</b></p>
+      <div class="restAlimentar"><p>Sem glúten</p></div>
+    </div>
+
+    <div class="container">
+      <p class="imgDoLado">
+        <img src="/imagens/livro.png" style="width: 20px; height: 20px;" alt="Livro" /> Receitas Salvas
+      </p>
+
+      <div class="receitasSalvas">
+        <div class="infoRS">
+          <p style="margin-bottom: -5px"><b>Lasanha à Bolonhesa</b></p>
+          <p class="txtCinza">⭐ 4.8 • 2 dias atrás</p>
+        </div>
+        <button type="button" class="btnVerReceita">Ver Receita</button>
+      </div>
+
+      <div class="receitasSalvas">
+        <div class="infoRS">
+          <p style="margin-bottom: -5px"><b>Risotto de Cogumelos</b></p>
+          <p class="txtCinza">⭐ 4.6 • 1 semana atrás</p>
+        </div>
+        <button type="button" class="btnVerReceita">Ver Receita</button>
+      </div>
+
+      <div class="receitasSalvas">
+        <div class="infoRS">
+          <p style="margin-bottom: -5px"><b>Brownie de Chocolate</b></p>
+          <p class="txtCinza">⭐ 4.9 • 2 semanas atrás</p>
+        </div>
+        <button type="button" class="btnVerReceita">Ver Receita</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="imgDoLado">
+        <img src="/imagens/conquistas.png" alt="Conquistas" /> Conquistas
+      </p>
+
+      <div class="conquistaOuro">
+        <img src="/imagens/conqOuro.png" class="medalha" alt="Medalha de ouro" />
+        <p><b>Primeiro Passo</b></p>
+        <p class="txtCinza" style="font-size: small;">Primeira receita salva</p>
+      </div>
+
+      <br />
+      <div class="conquistaOuro">
+        <img src="/imagens/conqOuro.png" class="medalha" alt="Medalha de ouro" />
+        <p><b>Chef Iniciante</b></p>
+        <p class="txtCinza" style="font-size: small;">10 receitas concluídas</p>
+      </div>
+
+      <br />
+      <div class="conquistaOuro">
+        <img src="/imagens/conqOuro.png" class="medalha" alt="Medalha de ouro" />
+        <p><b>Crítico Gastronômico</b></p>
+        <p class="txtCinza" style="font-size: small;">5 avaliações feitas</p>
+      </div>
+
+      <br />
+      <div class="conquistaPrata">
+        <img src="/imagens/conqPrata.png" class="medalha" alt="Medalha de prata" />
+        <p><b>Explorador</b></p>
+        <p class="txtCinza" style="font-size: small;">Testou 3 tipos de culinária</p>
+      </div>
+
+      <br />
+      <div class="conquistaPrata">
+        <img src="/imagens/conqPrata.png" class="medalha" alt="Medalha de prata" />
+        <p><b>Mestre Cuca</b></p>
+        <p class="txtCinza" style="font-size: small;">50 receitas concluídas</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="imgDoLado">
+        <img src="/imagens/engrenagem.png" alt="Engrenagem" /> Configurações
+      </p>
+
+      <p class="imgDoLado">
+        <img src="/imagens/notificacao.png" alt="Notificações" /> <b>Notificações</b>
+      </p>
+
+      <p style="margin-bottom: -5px"><b>Novas receitas</b></p>
+      <p class="txtCinza" style="font-size: small;">Receba notificações sobre receitas recomendadas</p>
+
+      <p style="margin-bottom: -5px"><b>Recomendações personalizadas</b></p>
+      <p class="txtCinza" style="font-size: small;">Sugestões baseadas em seus gostos</p>
+
+      <p style="margin-bottom: -5px"><b>Newsletter</b></p>
+      <p class="txtCinza" style="font-size: small;">Receba dicas e novidades por email</p>
+
+      <hr />
+      <button id="open-modal" class="privSeg">
+        <img src="/imagens/seguranca.png" alt="Segurança" /> Privacidade e Segurança
+      </button>
+
+      <div id="fadeModal" class="hide"></div>
+      <section id="segurança" class="hide">
+        <div class="card-info">
+          <p class="infocard">
+            <b><img src="/imagens/seguranca.png" alt="Segurança" /> Segurança:</b>
+          </p>
+          <p>
+            A autenticação social é processada de forma segura através dos provedores oficiais.
+            Suas credenciais não são armazenadas no nosso servidor.
+          </p>
+        </div>
+
+        <div class="card-info">
+          <p class="infocard">
+            <b><img src="/imagens/info.png" alt="Informações" /> Dados utilizados:</b>
+          </p>
+          <p>
+            Coletamos apenas nome, email e foto do perfil para personalizar sua experiência no app de receitas.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <button
+        type="button"
+        class="saida imgDoLado"
+        style="justify-content: center;"
+      >
+        <img src="/imagens/sair.png" alt="Sair" /> Sair da conta
+      </button>
+    </div>
+
+    <div class="footer">
+      <a href="telaInicial.html" class="footer-btn ativo">
+        <i class="fas fa-home"></i>
+        <span>Início</span>
+      </a>
+      <a href="busca.html" class="footer-btn">
+        <i class="fas fa-search"></i>
+        <span>Buscar</span>
+      </a>
+      <a href="chefIA.html" class="footer-btn">
+        <i class="fas fa-comment-dots"></i>
+        <span>Chef IA</span>
+      </a>
+      <a href="lojas.html" class="footer-btn">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Lojas</span>
+      </a>
+      <a href="perfil.html" class="footer-btn">
+        <i class="fas fa-user"></i>
+        <span>Perfil</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Carrega script dinamicamente baseado no ambiente
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      const script = document.createElement('script');
+      script.src = isLiveServer ? '../public/js/perfil.js' : '/js/perfil.js';
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

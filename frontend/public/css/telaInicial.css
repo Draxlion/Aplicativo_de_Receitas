@@ -1,0 +1,365 @@
+* {
+    font-family: sans-serif;
+}
+
+header {
+    background: linear-gradient(to right, #fb5700, #c90707);
+    color: white;
+    padding: 20px;
+    width: 100%;
+
+    img {
+        width: 50px;
+        height: 50px;
+        border-radius: 10%;
+        position: absolute;
+        top: 40px;
+        right: 15px;
+    }
+}
+
+body {
+    background-color: #fff7ee;
+    max-height: 100vh;
+    overflow-y: auto;
+    margin: 0;
+}
+
+p {
+    font-size: 14px;
+    margin-left: 20px;
+
+    img {
+        width: 11px;
+    }
+}
+
+.txtCinza {
+    color: #606060;
+}
+
+h1 {
+    font-size: 20px;
+    margin-left: 20px;
+}
+
+.conteudo {
+    padding-bottom: 80px; 
+}
+
+.configure {
+    color: #b82d00;
+    font-size: smaller;
+    width: 98%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3px;
+    position: relative;
+
+    button {
+        background-color: #fff7ee;
+        border: none;
+        color: #f54a00;
+        position: absolute;
+        right: 10px;
+    }
+
+    img {
+        width: 13px;
+        margin-left: 15px;
+        margin-right: 10px;
+    }
+}
+
+.configure:hover {
+    background-color: #fff0dc;
+
+    button {
+        background-color: #fff0dc;
+    }
+}
+
+.cardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.cardReceitas {
+    background-color: white;
+    width: 45%;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 20px;
+    margin-left: 50px;
+
+    p {
+        text-align: left;
+        margin-bottom: 0%;
+        margin-left: 2%;
+    }
+}
+
+.cardReceitas:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 10px rgb(198, 197, 197);
+    
+    p {
+        color: #f54d04;
+    }
+}
+
+.divHeader {
+    background-size: cover;
+    background-position: center;
+    height: 160px;
+    position: relative;
+}
+
+.nota {
+    background-color: #1e1b1b;
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.categoria {
+    background-color: white;
+    font-size: 12px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+
+.dificuldade {
+    background-color: white;
+    font-size: smaller;
+    width: fit-content;
+    height: 20px;
+    padding: 0 8px;
+    margin: 8px 8px 8px auto;
+    border: 1px solid #e6e6e6;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.laranja {
+    background-color: #ff6c04;
+    color: white;
+    border: none;
+    width: 95%;
+    border-radius: 15px;
+    padding: 8px;
+    margin-bottom: 4%;
+}
+
+.laranja:hover {
+	background: linear-gradient(to left, #dd0202c9, #fb5700);
+    transform: scale(1.02);
+    box-shadow: 0 0 10px rgb(198, 197, 197);
+}
+
+a:link{
+    color: white;
+    text-decoration: none;
+}
+
+hr {
+    height: 2px;
+    background-color: #f9fafb;
+    border: none;
+}
+
+.imagemTexto {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.imagemTexto img {
+    width: 4%;
+    margin-top: 5px;
+}
+
+.textGroup h1 {
+    margin-left: 5px;
+    font-size: 20px;
+}
+
+.textGroup p {
+    margin-top: -5px;
+    margin-left: 5px;
+
+    font-size: 14px;
+    color: #606060;
+}
+
+.ranking {
+    background-color: white;
+    border-radius: 15px;
+    padding: 10px 20px;
+    width: 97%;
+    margin: 0 auto;
+
+    img {
+        width: 3%;
+    }
+}
+
+.receitaRank {
+    position: relative;
+    padding: 15px 20px;
+
+
+    p {
+        margin: 0;
+        padding-left: 60px;
+    }
+}
+
+.receitaRank:hover {
+    background-color: #f9fafb;
+    height: 100%;
+}
+
+.porcentagem {
+    background-color: #f0fdf4;
+    border: 1px solid #b9f8cf;
+    color: #00a63e;
+    font-size: 13px;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    padding: 4px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.medalha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 10px;
+    width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.suasCriacoes {
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid #e6e6e6;
+    padding: 15px 20px;
+    width: 95%;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.imgCriacoes {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.infoCriacao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tituloCriacao {
+    margin: 0;
+    font-size: 16px;
+}
+
+.dataCriacao {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.interacoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.curtidas, .visualizacoes {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #606060;
+}
+
+.curtidas img, .visualizacoes img {
+    width: 16px;
+    height: 16px;
+}
+
+.botaoPlay {
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.botaoPlay:hover {
+    background-color: #ebedf0;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  z-index: 999;
+  box-shadow: 0 -1px 5px rgba(0,0,0,0.05);
+}
+
+.footer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #777;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  padding: 5px 8px;
+}
+
+.footer-btn i {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.footer-btn:hover {
+  color: #ff6d00;
+  background-color: rgba(255, 109, 0, 0.1);
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lojas Próximas com Mapa</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria CSS dinamicamente com caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.href = isLiveServer ? '../public/css/lojas.css' : '/css/lojas.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        function ajustar(caminho) {
+          if (!caminho || caminho.startsWith('http')) return caminho;
+          if (caminho.startsWith('/css/')) return caminho.replace('/css/', '../public/css/');
+          if (caminho.startsWith('/js/')) return caminho.replace('/js/', '../public/js/');
+          if (caminho.startsWith('/imagens/')) return caminho.replace('/imagens/', '../public/imagens/');
+          if (caminho.startsWith('/config/')) return caminho.replace('/config/', '../config/');
+          if (caminho.startsWith('/services/')) return caminho.replace('/services/', '../services/');
+          return caminho;
+        }
+        const ajustarCaminhos = () => {
+          document.querySelectorAll('link[href^="/"], script[src^="/"], img[src^="/"]').forEach(el => {
+            const attr = el.hasAttribute('href') ? 'href' : 'src';
+            const novo = ajustar(el.getAttribute(attr));
+            if (novo !== el.getAttribute(attr)) el.setAttribute(attr, novo);
+          });
+        };
+        if (document.readyState !== 'loading') ajustarCaminhos();
+        else document.addEventListener('DOMContentLoaded', ajustarCaminhos);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <!-- Mapa simulado sem API -->
+</head>
+
+<body>
+  <header>
+    <div class="topo-header">
+      <div>
+        <h1>Lojas Próximas</h1>
+        <p class="imgDoLado">
+          <img src="/imagens/localizacao.png" alt="Localização" />
+          São Paulo, SP - Raio de 5km
+        </p>
+      </div>
+      <button class="localizar-btn" id="btnLocalizar">
+        <i class="fa-solid fa-location-arrow"></i> Localizar
+      </button>
+    </div>
+
+    <input type="text" class="busca-lojas" placeholder="Buscar lojas ou produtos..." />
+
+    <div class="filtros">
+      <button id="btnTodos" class="ativo"><i class="fas fa-store"></i> Todos</button>
+      <button id="btnMercados"><i class="fas fa-shopping-basket"></i> Supermercados</button>
+      <button id="btnPadarias"><i class="fas fa-bread-slice"></i> Padarias</button>
+      <button id="btnAcougues"><i class="fas fa-drumstick-bite"></i> Açougues</button>
+      <button id="btnHortifruti"><i class="fas fa-apple-alt"></i> Hortifruti</button>
+    </div>
+  </header>
+
+  <section class="mapa-google">
+    <!-- Mapa embutido do Google Maps -->
+    <iframe
+      id="mapa-iframe"
+      width="100%"
+      height="300"
+      style="border:0; border-radius:10px;"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14635.70830390329!2d-46.471913412841765!3d-23.499135999999982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce616eb6243fcb%3A0xf58f03b4a1ebef94!2sUniversidade%20Cruzeiro%20do%20Sul!5e0!3m2!1spt-BR!2sbr!4v1757951320943!5m2!1spt-BR!2sbr"
+    ></iframe>
+  </section>
+
+  <main class="lojas-abertas">
+    <h2>Abertas agora (10)</h2>
+
+    <div id="supermercado2" class="loja-card hide" data-map-url="https://maps.app.goo.gl/SG9uQxpFNUmJQCws6" data-endereco="D'avó, São Miguel Paulista, São Paulo, SP">
+      <div class="loja-info">
+        <h3>D'avó - São Miguel Paulista <span class="status aberto">Aberto</span></h3>
+        <p>São Miguel Paulista - São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 1.2 km</span>
+          <span><i class="fas fa-star"></i> 4.5</span>
+          <span><i class="fas fa-clock"></i> 25-40 min</span>
+        </div>
+        <div class="tags">
+          <span>Produtos frescos</span>
+          <span>Padaria</span>
+          <span>Hortifruti</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511999999998'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/SG9uQxpFNUmJQCws6', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="supermercado3" class="loja-card hide" data-map-url="https://maps.app.goo.gl/uKzmXb2jiFehKk3n8" data-endereco="Atacadão, Vila Jacuí, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Atacadão - Vila Jacuí <span class="status aberto">Aberto</span></h3>
+        <p>Vila Jacuí - São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 1.5 km</span>
+          <span><i class="fas fa-star"></i> 4.3</span>
+          <span><i class="fas fa-clock"></i> 35-50 min</span>
+        </div>
+        <div class="tags">
+          <span>Produtos frescos</span>
+          <span>Açougue</span>
+          <span>Bebidas</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511999999997'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/uKzmXb2jiFehKk3n8', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="padaria" class="loja-card hide" data-endereco="Rua das Flores, 567, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Padaria do Bairro <span class="status aberto">Aberto</span></h3>
+        <p>Rua das Flores, 567 - São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 0.5 km</span>
+          <span><i class="fas fa-star"></i> 4.7</span>
+        </div>
+        <div class="tags">
+          <span>Pães artesanais</span>
+          <span>Doces</span>
+          <span>Café</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511988888888'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="abrirRota('Rua das Flores, 567, São Paulo, SP')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="padaria2" class="loja-card hide" data-map-url="https://maps.app.goo.gl/6Ab73Dwi96X7Hjy69" data-endereco="Praça José Cardoso de Moura, 2A - Vila Jacuí, São Paulo - SP, 08060-020">
+      <div class="loja-info">
+        <h3>Padaria Pão de Mel <span class="status aberto">Aberto</span></h3>
+        <p>Praça José Cardoso de Moura, 2A - Vila Jacuí, São Paulo - SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 0.9 km</span>
+          <span><i class="fas fa-star"></i> 4.6</span>
+          <span><i class="fas fa-clock"></i> 20-35 min</span>
+        </div>
+        <div class="tags">
+          <span>Pães artesanais</span>
+          <span>Doces</span>
+          <span>Café</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511988888887'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/6Ab73Dwi96X7Hjy69', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="padaria3" class="loja-card hide" data-map-url="https://maps.app.goo.gl/m8rkPeqqbM3TedFa8" data-endereco="Tric Conveniencia, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Tric Conveniencia <span class="status aberto">Aberto</span></h3>
+        <p>São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 1.1 km</span>
+          <span><i class="fas fa-star"></i> 4.4</span>
+          <span><i class="fas fa-clock"></i> 15-30 min</span>
+        </div>
+        <div class="tags">
+          <span>Padaria</span>
+          <span>Conveniência</span>
+          <span>Lanches</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511988888886'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/m8rkPeqqbM3TedFa8', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="acougues" class="loja-card hide" data-map-url="https://maps.app.goo.gl/pD3He4LMdvnF4cFeA" data-endereco="Açougue Novo Boi, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Açougue Novo Boi <span class="status aberto">Aberto</span></h3>
+        <p>São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 0.7 km</span>
+          <span><i class="fas fa-star"></i> 4.6</span>
+          <span><i class="fas fa-clock"></i> 20-30 min</span>
+        </div>
+        <div class="tags">
+          <span>Carnes frescas</span>
+          <span>Aves</span>
+          <span>Linguiças</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511977777777'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/pD3He4LMdvnF4cFeA', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="acougues2" class="loja-card hide" data-map-url="https://maps.app.goo.gl/Xv7uyNXFDUXb1z9RA" data-endereco="Portuga Carnes Açougue, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Portuga Carnes - Açougue <span class="status aberto">Aberto</span></h3>
+        <p>São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 1.0 km</span>
+          <span><i class="fas fa-star"></i> 4.5</span>
+          <span><i class="fas fa-clock"></i> 25-40 min</span>
+        </div>
+        <div class="tags">
+          <span>Carnes frescas</span>
+          <span>Cortes especiais</span>
+          <span>Frutos do mar</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511977777776'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/Xv7uyNXFDUXb1z9RA', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+
+    <div id="hortifruti" class="loja-card hide" data-map-url="https://maps.app.goo.gl/aoUmyHSqDZ1xTs6r5" data-endereco="Horti-Fruti Vila Jacui, Vila Jacuí, São Paulo, SP">
+      <div class="loja-info">
+        <h3>Horti-Fruti Vila Jacui <span class="status aberto">Aberto</span></h3>
+        <p>Vila Jacuí - São Paulo, SP</p>
+        <div class="detalhes">
+          <span><i class="fas fa-location-dot"></i> 0.6 km</span>
+          <span><i class="fas fa-star"></i> 4.7</span>
+          <span><i class="fas fa-clock"></i> 15-25 min</span>
+        </div>
+        <div class="tags">
+          <span>Frutas frescas</span>
+          <span>Verduras</span>
+          <span>Legumes</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button onclick="window.location.href='tel:+5511966666666'">
+          <i class="fas fa-phone"></i> Ligar
+        </button>
+        <button onclick="window.open('https://maps.app.goo.gl/aoUmyHSqDZ1xTs6r5', '_blank')">
+          <i class="fas fa-location-arrow"></i> Rotas
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">
+    <a href="telaInicial.html" class="footer-btn ativo">
+      <i class="fas fa-home"></i>
+      <span>Início</span>
+    </a>
+    <a href="busca.html" class="footer-btn">
+      <i class="fas fa-search"></i>
+      <span>Buscar</span>
+    </a>
+    <a href="chefIA.html" class="footer-btn">
+      <i class="fas fa-comment-dots"></i>
+      <span>Chef IA</span>
+    </a>
+    <a href="lojas.html" class="footer-btn">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Lojas</span>
+    </a>
+    <a href="perfil.html" class="footer-btn">
+      <i class="fas fa-user"></i>
+      <span>Perfil</span>
+    </a>
+  </div>
+
+  <script>
+    // Carrega script dinamicamente baseado no ambiente
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      const script = document.createElement('script');
+      script.src = isLiveServer ? '../public/js/lojas.js' : '/js/lojas.js';
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

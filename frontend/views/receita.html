@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes da Receita</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria CSS dinamicamente com caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.type = 'text/css';
+      linkCSS.href = isLiveServer ? '../public/css/receita.css' : '/css/receita.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        function ajustar(caminho) {
+          if (!caminho || caminho.startsWith('http')) return caminho;
+          if (caminho.startsWith('/css/')) return caminho.replace('/css/', '../public/css/');
+          if (caminho.startsWith('/js/')) return caminho.replace('/js/', '../public/js/');
+          if (caminho.startsWith('/imagens/')) return caminho.replace('/imagens/', '../public/imagens/');
+          if (caminho.startsWith('/config/')) return caminho.replace('/config/', '../config/');
+          if (caminho.startsWith('/services/')) return caminho.replace('/services/', '../services/');
+          return caminho;
+        }
+        const ajustarCaminhos = () => {
+          document.querySelectorAll('link[href^="/"], script[src^="/"], img[src^="/"]').forEach(el => {
+            const attr = el.hasAttribute('href') ? 'href' : 'src';
+            const novo = ajustar(el.getAttribute(attr));
+            if (novo !== el.getAttribute(attr)) el.setAttribute(attr, novo);
+          });
+        };
+        if (document.readyState !== 'loading') ajustarCaminhos();
+        else document.addEventListener('DOMContentLoaded', ajustarCaminhos);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="conteudo">
+    <header>
+      <a href="telaInicial.html" class="btn-voltar">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <h1>Detalhes da Receita</h1>
+    </header>
+
+    <div id="loading" class="loading">
+      <p>Carregando receita...</p>
+    </div>
+
+    <div id="receita-container" class="receita-container" style="display: none;">
+      <div class="receita-header">
+        <img id="receita-imagem" class="receita-imagem" src="" alt="Imagem da receita" />
+        <div class="receita-info-header">
+          <h2 id="receita-titulo"></h2>
+          <div class="receita-meta">
+            <span id="receita-nota" class="nota"></span>
+            <span id="receita-tempo" class="tempo"></span>
+            <span id="receita-tipo" class="tipo"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-descricao">
+        <p id="receita-descricao-texto"></p>
+      </div>
+
+      <div class="secao">
+        <h3><i class="fas fa-list"></i> Ingredientes</h3>
+        <ul id="receita-ingredientes" class="ingredientes-lista"></ul>
+      </div>
+
+      <div class="secao">
+        <h3><i class="fas fa-info-circle"></i> Informações</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Tempo de Preparo:</span>
+            <span id="receita-tempo-info" class="info-value"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Tipo:</span>
+            <span id="receita-tipo-info" class="info-value"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Restrição:</span>
+            <span id="receita-restricao" class="info-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <button type="button" class="btn-favorito" id="btn-favorito">
+          <i class="far fa-heart"></i> Favoritar
+        </button>
+        <button type="button" class="btn-compartilhar" id="btn-compartilhar">
+          <i class="fas fa-share-alt"></i> Compartilhar
+        </button>
+      </div>
+    </div>
+
+    <div id="erro-container" class="erro-container" style="display: none;">
+      <div class="erro-mensagem">
+        <i class="fas fa-exclamation-circle"></i>
+        <p id="erro-texto">Receita não encontrada.</p>
+        <a href="telaInicial.html" class="btn-voltar-pagina">Voltar para Início</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="telaInicial.html" class="footer-btn">
+      <i class="fas fa-home"></i>
+      <span>Início</span>
+    </a>
+    <a href="busca.html" class="footer-btn">
+      <i class="fas fa-search"></i>
+      <span>Buscar</span>
+    </a>
+    <a href="chefIA.html" class="footer-btn">
+      <i class="fas fa-comment-dots"></i>
+      <span>Chef IA</span>
+    </a>
+    <a href="lojas.html" class="footer-btn">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Lojas</span>
+    </a>
+    <a href="perfil.html" class="footer-btn">
+      <i class="fas fa-user"></i>
+      <span>Perfil</span>
+    </a>
+  </div>
+
+  <script type="module">
+    // Carrega script dinamicamente baseado no ambiente
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = isLiveServer ? '../public/js/receita.js' : '/js/receita.js';
+      script.onload = function() {
+        console.log('receita.js carregado com sucesso');
+      };
+      script.onerror = function() {
+        console.error('Erro ao carregar receita.js');
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+
+</html>

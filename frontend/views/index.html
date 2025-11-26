@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receitas App</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server - EXECUTA IMEDIATAMENTE
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria o link do CSS dinamicamente com o caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.href = isLiveServer ? '../public/css/index.css' : '/css/index.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        // Intercepta imagens ANTES delas serem criadas usando MutationObserver no document
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) {
+                // Ajusta imagens
+                if (node.tagName === 'IMG') {
+                  const src = node.getAttribute('src');
+                  if (src && src.startsWith('/imagens/')) {
+                    node.setAttribute('src', src.replace('/imagens/', '../public/imagens/'));
+                  }
+                }
+                // Ajusta elementos filhos
+                if (node.querySelectorAll) {
+                  node.querySelectorAll('img[src^="/imagens/"]').forEach(function(img) {
+                    const src = img.getAttribute('src');
+                    if (src && src.startsWith('/imagens/')) {
+                      img.setAttribute('src', src.replace('/imagens/', '../public/imagens/'));
+                    }
+                  });
+                }
+              }
+            });
+          });
+        });
+        
+        // Observa o document inteiro
+        observer.observe(document, { childList: true, subtree: true });
+        
+        // Ajusta imagens que já existem (se houver)
+        function ajustarImagensExistentes() {
+          document.querySelectorAll('img[src^="/imagens/"]').forEach(function(img) {
+            const src = img.getAttribute('src');
+            if (src && src.startsWith('/imagens/')) {
+              img.setAttribute('src', src.replace('/imagens/', '../public/imagens/'));
+            }
+          });
+        }
+        
+        // Executa quando o DOM estiver pronto
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', ajustarImagensExistentes);
+        } else {
+          setTimeout(ajustarImagensExistentes, 0);
+        }
+      }
+    })();
+  </script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+
+<body>
+  <script>
+    // Script que executa IMEDIATAMENTE quando o body começa a ser parseado
+    // Ajusta imagens ANTES do navegador tentar carregá-las
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      if (isLiveServer) {
+        // Intercepta todas as imagens que já existem no HTML
+        function ajustarImagens() {
+          const imagens = document.getElementsByTagName('img');
+          for (let i = 0; i < imagens.length; i++) {
+            const img = imagens[i];
+            const src = img.getAttribute('src');
+            if (src && src.startsWith('/imagens/')) {
+              img.setAttribute('src', src.replace('/imagens/', '../public/imagens/'));
+            }
+          }
+        }
+        
+        // Tenta ajustar imediatamente
+        if (document.readyState === 'loading') {
+          // Intercepta no momento que o body começa a ser parseado
+          document.addEventListener('readystatechange', function() {
+            if (document.readyState === 'interactive') {
+              ajustarImagens();
+            }
+          });
+        } else {
+          // Se já carregou, ajusta imediatamente
+          setTimeout(ajustarImagens, 0);
+        }
+        
+        // Ajusta quando DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', ajustarImagens, true);
+      }
+    })();
+  </script>
+  <header>
+    <img src="/imagens/chapeuzinho.png" alt="Logo Receitas App" data-img-src="/imagens/chapeuzinho.png" />
+    <h2>Receitas App</h2>
+    <p>Descubra e compartilhe receitas incríveis</p>
+  </header>
+
+  <div class="conteudo">
+    <b>Bem-vindo!</b>
+
+    <!-- Tabs -->
+    <div class="selecao">
+      <button id="btn-entrar" class="troca active">Entrar</button>
+      <button id="btn-cadastrar" class="troca">Cadastrar</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login">
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" placeholder="seu@email.com" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="••••••••" required />
+      </div>
+
+      <button id="logar" class="laranja">Entrar</button>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="cadastro" class="hide">
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input id="nome" type="text" name="nome" placeholder="Seu nome" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input id="email" type="email" name="email" placeholder="seu@email.com" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-phone"></i>
+        <input id="telefone" type="text" name="telefone" placeholder="(11) 99999-9999" />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input id="senha" type="password" name="senha" placeholder="••••••••" required />
+      </div>
+
+      <button id="cadastrar" class="laranja">Criar conta</button>
+    </div>
+
+    <!-- Link Segurança -->
+    <button id="open-modal" class="transparente">
+      <img src="/imagens/duvida.png" alt="Dúvida" data-img-src="/imagens/duvida.png" />
+      Informações sobre segurança e privacidade
+    </button>
+
+    <!-- Modal Segurança -->
+    <div id="fadeModal" class="hide"></div>
+    <section id="segurança" class="hide">
+      <div class="card-info">
+        <p class="infocard">
+          <b><img src="/imagens/seguranca.png" alt="Segurança" data-img-src="/imagens/seguranca.png" /> Segurança:</b>
+        </p>
+        <p>
+          A autenticação social é processada de forma segura através dos provedores oficiais.
+          Suas credenciais não são armazenadas no nosso servidor.
+        </p>
+      </div>
+
+      <div class="card-info">
+        <p class="infocard">
+          <b><img src="/imagens/info.png" alt="Informações" data-img-src="/imagens/info.png" /> Dados utilizados:</b>
+        </p>
+        <p>
+          Coletamos apenas nome, email e foto do perfil para personalizar sua experiência no app de receitas.
+        </p>
+      </div>
+    </section>
+  </div>
+
+
+  <script>
+    // Carrega index.js e ajusta imagens
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Função para ajustar imagens
+      function ajustarImagens() {
+        if (isLiveServer) {
+          const imagens = document.querySelectorAll('img[src^="/imagens/"]');
+          imagens.forEach(function(img) {
+            const src = img.getAttribute('src');
+            if (src && src.startsWith('/imagens/')) {
+              img.setAttribute('src', src.replace('/imagens/', '../public/imagens/'));
+            }
+          });
+        }
+      }
+      
+      // Ajusta imagens imediatamente
+      ajustarImagens();
+      
+      // Ajusta quando DOM estiver pronto
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ajustarImagens);
+      }
+      
+      // Carrega index.js
+      const script = document.createElement('script');
+      script.src = isLiveServer ? '../public/js/index.js' : '/js/index.js';
+      script.onload = function() {
+        console.log('index.js carregado com sucesso');
+      };
+      script.onerror = function() {
+        console.error('Erro ao carregar index.js. Tentando caminho alternativo...');
+        const script2 = document.createElement('script');
+        script2.src = '/js/index.js';
+        document.body.appendChild(script2);
+      };
+      
+      // Adiciona o script ao body
+      if (document.body) {
+        document.body.appendChild(script);
+      } else {
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.appendChild(script);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria CSS dinamicamente com caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.type = 'text/css';
+      linkCSS.href = isLiveServer ? '../public/css/telaInicial.css' : '/css/telaInicial.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        function ajustar(caminho) {
+          if (!caminho || caminho.startsWith('http')) return caminho;
+          if (caminho.startsWith('/css/')) return caminho.replace('/css/', '../public/css/');
+          if (caminho.startsWith('/js/')) return caminho.replace('/js/', '../public/js/');
+          if (caminho.startsWith('/imagens/')) return caminho.replace('/imagens/', '../public/imagens/');
+          if (caminho.startsWith('/config/')) return caminho.replace('/config/', '../config/');
+          if (caminho.startsWith('/services/')) return caminho.replace('/services/', '../services/');
+          return caminho;
+        }
+        const ajustarImediato = () => {
+          // Ajusta links, scripts e imagens
+          document.querySelectorAll('link[href^="/"], script[src^="/"], img[src^="/"]').forEach(el => {
+            const attr = el.hasAttribute('href') ? 'href' : 'src';
+            const novo = ajustar(el.getAttribute(attr));
+            if (novo !== el.getAttribute(attr)) el.setAttribute(attr, novo);
+          });
+          
+          // Ajusta background-image inline styles
+          document.querySelectorAll('[style*="background-image"]').forEach(el => {
+            const style = el.getAttribute('style');
+            if (style && style.includes('url(\'/imagens/')) {
+              const novoStyle = style.replace(/url\('\/imagens\//g, "url('../public/imagens/");
+              el.setAttribute('style', novoStyle);
+            } else if (style && style.includes('url("/imagens/')) {
+              const novoStyle = style.replace(/url\("\/imagens\//g, 'url("../public/imagens/');
+              el.setAttribute('style', novoStyle);
+            }
+          });
+        };
+        
+        // Ajusta elementos existentes
+        if (document.readyState !== 'loading') {
+          ajustarImediato();
+        } else {
+          document.addEventListener('DOMContentLoaded', ajustarImediato);
+        }
+        
+        // Observa mudanças no DOM para ajustar novos elementos
+        const iniciarObserver = () => {
+          if (!document.body) {
+            setTimeout(iniciarObserver, 10);
+            return;
+          }
+          
+          const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === 1) {
+                  // Ajusta imagens
+                  if (node.tagName === 'IMG' && node.getAttribute('src') && node.getAttribute('src').includes('/imagens/')) {
+                    const novo = ajustar(node.getAttribute('src'));
+                    if (novo !== node.getAttribute('src')) node.setAttribute('src', novo);
+                  }
+                  // Ajusta background-image
+                  if (node.hasAttribute && node.hasAttribute('style')) {
+                    const style = node.getAttribute('style');
+                    if (style && (style.includes('url(\'/imagens/') || style.includes('url("/imagens/'))) {
+                      const novoStyle = style.replace(/url\('\/imagens\//g, "url('../public/imagens/").replace(/url\("\/imagens\//g, 'url("../public/imagens/');
+                      node.setAttribute('style', novoStyle);
+                    }
+                  }
+                  // Ajusta elementos filhos
+                  if (node.querySelectorAll) {
+                    node.querySelectorAll('img[src^="/imagens/"]').forEach(img => {
+                      const novo = ajustar(img.getAttribute('src'));
+                      if (novo !== img.getAttribute('src')) img.setAttribute('src', novo);
+                    });
+                    node.querySelectorAll('[style*="background-image"]').forEach(el => {
+                      const style = el.getAttribute('style');
+                      if (style && (style.includes('url(\'/imagens/') || style.includes('url("/imagens/'))) {
+                        const novoStyle = style.replace(/url\('\/imagens\//g, "url('../public/imagens/").replace(/url\("\/imagens\//g, 'url("../public/imagens/');
+                        el.setAttribute('style', novoStyle);
+                      }
+                    });
+                  }
+                }
+              });
+            });
+          });
+          
+          observer.observe(document.body, { childList: true, subtree: true });
+        };
+        
+        iniciarObserver();
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <script>
+    // Ajusta caminhos de imagens no início do body (antes de carregar)
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      if (isLiveServer) {
+        // Intercepta carregamento de imagens
+        const originalCreateElement = document.createElement;
+        document.createElement = function(tagName) {
+          const element = originalCreateElement.call(document, tagName);
+          if (tagName.toLowerCase() === 'img') {
+            const originalSetAttribute = element.setAttribute;
+            element.setAttribute = function(name, value) {
+              if (name === 'src' && value && value.startsWith('/imagens/')) {
+                value = value.replace('/imagens/', '../public/imagens/');
+              }
+              return originalSetAttribute.call(this, name, value);
+            };
+          }
+          return element;
+        };
+      }
+    })();
+  </script>
+  <div class="conteudo">
+    <header>
+      <h1>Olá, João Silva! 👋</h1>
+      <p style="color: #ffd7d4;">Que delícia vamos preparar hoje?</p>
+    </header>
+
+    <br />
+
+    <div class="configure" style="border: thin solid #ffd7a8; border-radius: 15px;">
+      <p>
+        <a href="perfil.html"><img src="/imagens/engrenagem.png" alt="Configurações" /></a>
+        Configure suas limitações alimentícias para receitas mais seguras!
+        <a href="perfil.html">
+          <button type="button" onclick="openConfigModal()"><b>Configurar</b></button>
+        </a>
+      </p>
+    </div>
+
+    <br />
+
+    <h1>Receitas para Você</h1>
+    <p class="txtCinza">Selecionadas especialmente para seu paladar</p>
+
+    <div class="cardsContainer">
+      <div class="cardReceitas" style="border: 1px solid #e6e6e6; border-radius: 15px">
+        <div class="divHeader" style="border-radius: 15px; background-image: url('/imagens/bowlAcai.jpg');">
+          <div class="nota">⭐ 4.8</div>
+          <div class="categoria">Café da Manhã</div>
+        </div>
+        <br />
+        <p><b>Bowl de Açaí Nutritivo</b></p>
+        <p style="font-size: 12px; color: #606060">
+          <img src="/imagens/relogio.png" alt="Tempo" /> 10 min
+        </p>
+        <div class="dificuldade" style="border: 1px solid #e6e6e6; border-radius: 5px">Fácil</div>
+        <a href="receita.html?titulo=Bowl de Açaí Nutritivo"><button type="button" class="laranja"><i class="fa-regular fa-eye"></i> Ver receita</button></a>
+      </div>
+
+      <div class="cardReceitas" style="border: 1px solid #e6e6e6; border-radius: 15px">
+        <div class="divHeader" style="border-radius: 15px; background-image: url('/imagens/hamburguer.jpg');">
+          <div class="nota">⭐ 4.7</div>
+          <div class="categoria">Lanche Rápido</div>
+        </div>
+        <br />
+        <p><b>Burger Artesanal</b></p>
+        <p style="font-size: 12px; color: #606060">
+          <img src="/imagens/relogio.png" alt="Tempo" /> 15 min
+        </p>
+        <div class="dificuldade" style="border: 1px solid #e6e6e6; border-radius: 5px">Médio</div>
+        <a href="receita.html?titulo=Burger Artesanal"><button type="button" class="laranja"><i class="fa-regular fa-eye"></i> Ver receita</button></a>
+      </div>
+
+      <div class="cardReceitas" style="border: 1px solid #e6e6e6; border-radius: 15px">
+        <div class="divHeader" style="border-radius: 15px; background-image: url('/imagens/salmãoGrelhado.jpg');">
+          <div class="nota">⭐ 5.0</div>
+          <div class="categoria">Almoço</div>
+        </div>
+        <br />
+        <p><b>Filé de Salmão Grelhado</b></p>
+        <p style="font-size: 12px; color: #606060">
+          <img src="/imagens/relogio.png" alt="Tempo" /> 20 min
+        </p>
+        <div class="dificuldade" style="border: 1px solid #e6e6e6; border-radius: 5px">Médio</div>
+        <a href="receita.html?titulo=Filé de Salmão Grelhado"><button type="button" class="laranja"><i class="fa-regular fa-eye"></i> Ver receita</button></a>
+      </div>
+
+      <div class="cardReceitas" style="border: 1px solid #e6e6e6; border-radius: 15px">
+        <div class="divHeader" style="border-radius: 15px; background-image: url('/imagens/risotoVegetariano.png');">
+          <div class="nota">⭐ 4.3</div>
+          <div class="categoria">Principal</div>
+        </div>
+        <br />
+        <p><b>Risoto Vegetariano</b></p>
+        <p style="font-size: 12px; color: #606060">
+          <img src="/imagens/relogio.png" alt="Tempo" /> 35 min
+        </p>
+        <div class="dificuldade" style="border: 1px solid #e6e6e6; border-radius: 5px">Médio</div>
+        <a href="receita.html?titulo=Risoto Vegetariano"><button type="button" class="laranja"><i class="fa-regular fa-eye"></i> Ver receita</button></a>
+      </div>
+    </div>
+
+    <div class="imagemTexto">
+      <img src="/imagens/trofeu.png" alt="Troféu" />
+      <div class="textGroup">
+        <h1>Ranking de Reproduções</h1>
+        <p class="txtCinza">As receitas mais preparadas pelos usuários</p>
+      </div>
+    </div>
+
+    <div class="ranking" style="border: 1px solid #e6e6e6; border-radius: 15px">
+      <div class="receitaRank">
+        <img src="/imagens/medalha-de-ouro.png" class="medalha" alt="Ouro" />
+        <p><b>Lasanha Bolonhesa</b></p>
+        <p class="txtCinza" style="font-size: smaller">15.420 reproduções</p>
+        <div class="porcentagem">+ 8%</div>
+      </div>
+      <hr />
+      <div class="receitaRank">
+        <img src="/imagens/medalha-de-prata.png" class="medalha" alt="Prata" />
+        <p><b>Risotto de Camarão</b></p>
+        <p class="txtCinza" style="font-size: smaller">12.380 reproduções</p>
+        <div class="porcentagem">+ 7%</div>
+      </div>
+      <hr />
+      <div class="receitaRank">
+        <img src="/imagens/medalha-de-bronze.png" class="medalha" alt="Bronze" />
+        <p><b>Brownie de Nutella</b></p>
+        <p class="txtCinza" style="font-size: smaller">11.250 reproduções</p>
+        <div class="porcentagem">+ 9%</div>
+      </div>
+      <hr />
+      <div class="receitaRank">
+        <img src="/imagens/medalha.png" class="medalha" alt="Medalha" />
+        <p><b>Salmão Grelhado</b></p>
+        <p class="txtCinza" style="font-size: smaller">10.890 reproduções</p>
+        <div class="porcentagem">+ 5%</div>
+      </div>
+      <hr />
+      <div class="receitaRank">
+        <img src="/imagens/medalha.png" class="medalha" alt="Medalha" />
+        <p><b>Carbonara Clássica</b></p>
+        <p class="txtCinza" style="font-size: smaller">9.670 reproduções</p>
+        <div class="porcentagem">+ 3%</div>
+      </div>
+    </div>
+
+    <br /><br />
+
+    <div class="imagemTexto">
+      <img src="/imagens/calendario.png" alt="Calendário" />
+      <div class="textGroup">
+        <h1>Suas Criações</h1>
+        <p class="txtCinza">Receitas que você compartilhou com a comunidade</p>
+      </div>
+    </div>
+
+    <div class="suasCriacoes">
+      <img src="/imagens/boloCenoura.jpg" class="imgCriacoes" alt="Bolo de Cenoura" />
+      <div class="infoCriacao">
+        <p class="tituloCriacao"><b>Meu Bolo de Cenoura</b></p>
+        <p class="txtCinza dataCriacao">2 dias atrás</p>
+        <div class="interacoes">
+          <div class="curtidas" onclick="this.style.color='#b82d00';">
+            <i class="bi bi-heart-fill"></i>
+            <p>24</p>
+          </div>
+          <div class="visualizacoes">
+            <i class="bi bi-eye-fill"></i>
+            <p>156</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="botaoPlay"><b>▷</b></button>
+    </div>
+
+    <div class="suasCriacoes">
+      <img src="/imagens/sucoDetox.jpg" class="imgCriacoes" alt="Smoothie Verde Detox" />
+      <div class="infoCriacao">
+        <p class="tituloCriacao"><b>Smoothie Verde Detox</b></p>
+        <p class="txtCinza dataCriacao">1 semana atrás</p>
+        <div class="interacoes">
+          <div class="curtidas" onclick="this.style.color='#b82d00';">
+            <i class="bi bi-heart-fill"></i>
+            <p>18</p>
+          </div>
+          <div class="visualizacoes">
+            <i class="bi bi-eye-fill"></i>
+            <p>89</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="botaoPlay"><b>▷</b></button>
+    </div>
+
+    <div class="suasCriacoes">
+      <img src="/imagens/paoIntegral.jfif" class="imgCriacoes" alt="Pão Integral" />
+      <div class="infoCriacao">
+        <p class="tituloCriacao"><b>Pão Caseiro Integral</b></p>
+        <p class="txtCinza dataCriacao">2 semanas atrás</p>
+        <div class="interacoes">
+          <div class="curtidas">
+            <i class="bi bi-heart-fill" onclick="this.style.color='#b82d00';"></i>
+            <p>31</p>
+          </div>
+          <div class="visualizacoes">
+            <i class="bi bi-eye-fill"></i>
+            <p>203</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="botaoPlay"><b>▷</b></button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="telaInicial.html" class="footer-btn ativo">
+      <i class="fas fa-home"></i>
+      <span>Início</span>
+    </a>
+    <a href="busca.html" class="footer-btn">
+      <i class="fas fa-search"></i>
+      <span>Buscar</span>
+    </a>
+    <a href="chefIA.html" class="footer-btn">
+      <i class="fas fa-comment-dots"></i>
+      <span>Chef IA</span>
+    </a>
+    <a href="lojas.html" class="footer-btn">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Lojas</span>
+    </a>
+    <a href="perfil.html" class="footer-btn">
+      <i class="fas fa-user"></i>
+      <span>Perfil</span>
+    </a>
+  </div>
+
+
+  <script>
+    // Carrega script dinamicamente baseado no ambiente
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      const script = document.createElement('script');
+      script.src = isLiveServer ? '../public/js/telaInicial.js' : '/js/telaInicial.js';
+      document.body.appendChild(script);
+    })();
+  </script>
+ 
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscar</title>
+  <script>
+    // Helper para ajustar caminhos no Live Server
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      
+      // Cria CSS dinamicamente com caminho correto
+      const linkCSS = document.createElement('link');
+      linkCSS.rel = 'stylesheet';
+      linkCSS.type = 'text/css';
+      linkCSS.href = isLiveServer ? '../public/css/busca.css' : '/css/busca.css';
+      document.head.appendChild(linkCSS);
+      
+      if (isLiveServer) {
+        function ajustar(caminho) {
+          if (!caminho || caminho.startsWith('http')) return caminho;
+          if (caminho.startsWith('/css/')) return caminho.replace('/css/', '../public/css/');
+          if (caminho.startsWith('/js/')) return caminho.replace('/js/', '../public/js/');
+          if (caminho.startsWith('/imagens/')) return caminho.replace('/imagens/', '../public/imagens/');
+          if (caminho.startsWith('/config/')) return caminho.replace('/config/', '../config/');
+          if (caminho.startsWith('/services/')) return caminho.replace('/services/', '../services/');
+          return caminho;
+        }
+        const ajustarCaminhos = () => {
+          document.querySelectorAll('link[href^="/"], script[src^="/"], img[src^="/"]').forEach(el => {
+            const attr = el.hasAttribute('href') ? 'href' : 'src';
+            const novo = ajustar(el.getAttribute(attr));
+            if (novo !== el.getAttribute(attr)) el.setAttribute(attr, novo);
+          });
+        };
+        if (document.readyState !== 'loading') ajustarCaminhos();
+        else document.addEventListener('DOMContentLoaded', ajustarCaminhos);
+      }
+    })();
+  </script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+
+<body>
+  <div class="conteudo">
+    <header>
+      <h1><i class="fas fa-search"></i> Buscar Receitas</h1>
+      <input
+        type="text"
+        id="buscarReceita"
+        placeholder="Digite um ingrediente..."
+        required
+      />
+      <button type="button" id="btnFiltros">
+        <img src="/imagens/filtro.png" style="width: 12px;" alt="" />
+        <b>Filtros Avançados</b>
+      </button>
+    </header>
+
+    <!-- ===== Overlay + Painel de Filtros Avançados (NOVO) ===== -->
+    <div id="filtrosOverlay" class="filtros-overlay hide"></div>
+
+    <section
+      id="filtrosPainel"
+      class="filtros-painel hide"
+      aria-labelledby="titulo-filtros"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="fp-header">
+        <h2 id="titulo-filtros">
+          <i class="fa-solid fa-sliders"></i> Filtros Avançados
+        </h2>
+        <button type="button" id="fecharFiltros" class="fp-close" aria-label="Fechar filtros">✕</button>
+      </div>
+
+      <div class="fp-body">
+        <label class="fp-field">
+          <span>Tipo de receita</span>
+          <select id="filtroTipo">
+            <option value="">Qualquer</option>
+            <option>Café da Manhã</option>
+            <option>Almoço</option>
+            <option>Lanche Rápido</option>
+            <option>Principal</option>
+            <option>Sobremesa</option>
+          </select>
+        </label>
+
+        <label class="fp-field">
+          <span>Restrição</span>
+          <select id="filtroRestricao">
+            <option value="">Nenhuma</option>
+            <option value="Sem glúten">Sem glúten</option>
+            <option value="Sem lactose">Sem lactose</option>
+            <option value="Vegetariano">Vegetariano</option>
+            <option value="Vegano">Vegano</option>
+          </select>
+        </label>
+
+        <label class="fp-field">
+          <span>Tempo máximo (min)</span>
+          <input id="filtroTempo" type="number" min="0" placeholder="ex: 30" />
+        </label>
+
+        <label class="fp-field">
+          <span>Ingredientes (separados por vírgula)</span>
+          <input id="filtroIngredientes" type="text" placeholder="frango, tomate, queijo" />
+        </label>
+      </div>
+
+      <div class="fp-actions">
+        <button type="button" id="limparFiltros" class="btn-branco">Limpar</button>
+        <button type="button" id="aplicarFiltros" class="btn-laranja">
+          <i class="fa-solid fa-filter"></i> Aplicar
+        </button>
+      </div>
+    </section>
+    <!-- ===== Fim Filtros ===== -->
+
+    <!-- Contêiner opcional para render dinâmico (NOVO) -->
+    <div id="listaResultados" class="lista-resultados hide"></div>
+
+    <div class="centro">
+      <img src="/imagens/lupa.png" alt="Ícone de lupa" />
+      <p><b>Comece a buscar receitas</b></p>
+      <p>Digite ingredientes que você tem em casa e encontre receitas incríveis!</p>
+      <p><b>Ingredientes populares:</b></p>
+      <div class="botoes">
+        <button>Frango</button>
+        <button>Tomate</button>
+        <button>Queijo</button>
+        <button>Massa</button>
+        <button>Ovos</button>
+      </div>
+    </div>
+
+    <div id="conteudoEscondido" class="hide">
+      <div class="txtEbtn">
+        <p><b>Receitas encontradas (5)</b></p>
+        <button class="btnOrdenar"><b>Ordenar por relevância</b></button>
+      </div>
+
+      <div class="receitasEnc">
+        <img src="/imagens/saladaCaesar.jpg" alt="Salada Caesar" />
+        <div class="info">
+          <h3>Salada Caesar Tradicional</h3>
+          <div class="detalhes">
+            <span><i class="fas fa-star"></i> 4.8</span>
+            <span><i class="fas fa-clock"></i> 15 min</span>
+            <span><i class="fas fa-user"></i> 4</span>
+          </div>
+          <div class="ingredientes">
+            <span class="ingrediente">alface</span>
+            <span class="ingrediente">parmesão</span>
+            <span class="ingrediente">croutons</span>
+            <span class="ingrediente">molho caesar</span>
+          </div>
+        </div>
+        <div class="match">
+          <p>90% match</p>
+        </div>
+      </div>
+
+      <div class="receitasEnc">
+        <img src="/imagens/salmãoGrelhado.jpg" alt="Salmão grelhado" />
+        <div class="info">
+          <h3>Salmão Grelhado com Vegetais</h3>
+          <div class="detalhes">
+            <span><i class="fas fa-star"></i> 4.9</span>
+            <span><i class="fas fa-clock"></i> 25 min</span>
+            <span><i class="fas fa-user"></i> 4</span>
+          </div>
+          <div class="ingredientes">
+            <span class="ingrediente">salmão</span>
+            <span class="ingrediente">brócolis</span>
+            <span class="ingrediente">abobrinha</span>
+            <span class="ingrediente">azeite</span>
+          </div>
+        </div>
+        <div class="match">
+          <p>85% match</p>
+        </div>
+      </div>
+
+      <div class="receitasEnc">
+        <img src="/imagens/risotoCogumelo.png" alt="Risoto de cogumelos" />
+        <div class="info">
+          <h3>Risotto de Cogumelos</h3>
+          <div class="detalhes">
+            <span><i class="fas fa-star"></i> 4.6</span>
+            <span><i class="fas fa-clock"></i> 40 min</span>
+            <span><i class="fas fa-user"></i> 4</span>
+          </div>
+          <div class="ingredientes">
+            <span class="ingrediente">arroz arbório</span>
+            <span class="ingrediente">cogumelos</span>
+            <span class="ingrediente">parmesão</span>
+            <span class="ingrediente">vinho branco</span>
+          </div>
+        </div>
+        <div class="match">
+          <p>80% match</p>
+        </div>
+      </div>
+
+      <div class="receitasEnc">
+        <img src="/imagens/sucoDetox.jpg" alt="Smoothie detox" />
+        <div class="info">
+          <h3>Smoothie Verde Detox</h3>
+          <div class="detalhes">
+            <span><i class="fas fa-star"></i> 4.4</span>
+            <span><i class="fas fa-clock"></i> 5 min</span>
+            <span><i class="fas fa-user"></i> 4</span>
+          </div>
+          <div class="ingredientes">
+            <span class="ingrediente">espinafre</span>
+            <span class="ingrediente">maçã</span>
+            <span class="ingrediente">pepino</span>
+            <span class="ingrediente">limão</span>
+            <span class="ingrediente">+1</span>
+          </div>
+        </div>
+        <div class="match">
+          <p>75% match</p>
+        </div>
+      </div>
+
+      <div class="receitasEnc">
+        <img src="/imagens/frango.jpg" alt="Frango assado" />
+        <div class="info">
+          <h3>Frango Assado com Ervas</h3>
+          <div class="detalhes">
+            <span><i class="fas fa-star"></i> 4.7</span>
+            <span><i class="fas fa-clock"></i> 60 min</span>
+            <span><i class="fas fa-user"></i> 4</span>
+          </div>
+          <div class="ingredientes">
+            <span class="ingrediente">frango</span>
+            <span class="ingrediente">alecrim</span>
+            <span class="ingrediente">tomilho</span>
+            <span class="ingrediente">alho</span>
+            <span class="ingrediente">+1</span>
+          </div>
+        </div>
+        <div class="match">
+          <p>70% match</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="telaInicial.html" class="footer-btn ativo">
+        <i class="fas fa-home"></i>
+        <span>Início</span>
+      </a>
+      <a href="busca.html" class="footer-btn">
+        <i class="fas fa-search"></i>
+        <span>Buscar</span>
+      </a>
+      <a href="chefIA.html" class="footer-btn">
+        <i class="fas fa-comment-dots"></i>
+        <span>Chef IA</span>
+      </a>
+      <a href="lojas.html" class="footer-btn">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Lojas</span>
+      </a>
+      <a href="perfil.html" class="footer-btn">
+        <i class="fas fa-user"></i>
+        <span>Perfil</span>
+      </a>
+    </div>
+  </div>
+
+  <script type="module">
+    // Carrega script dinamicamente baseado no ambiente
+    (function() {
+      const port = window.location.port;
+      const isLiveServer = port === '5500' || port === '3001' || port === '5501' || 
+                           (window.location.hostname === '127.0.0.1' && port !== '3000' && port !== '');
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = isLiveServer ? '../public/js/busca.js' : '/js/busca.js';
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+
+</html>
